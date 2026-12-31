@@ -1,5 +1,7 @@
-# TEN
+# Cernovale
 
-Official [TEN company website](https://ten-studio.workspace-390700.chatgpt.site).
+This project is now maintained under the Cernovale brand. The original repository, package, command names and this historical document path remain unchanged for compatibility.
 
-الموقع الرسمي لشركة [تين (TEN)](https://ten-studio.workspace-390700.chatgpt.site).
+Official [Cernovale company website](https://cernovale-studio-review.workspace-390700.chatgpt.site/).
+
+الموقع الرسمي لشركة [Cernovale](https://cernovale-studio-review.workspace-390700.chatgpt.site/).

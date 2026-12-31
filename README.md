@@ -1,8 +1,15 @@
-# Ten Test Doctor
+<a href="https://cernovale-studio-review.workspace-390700.chatgpt.site/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cernovale-reverse.svg">
+    <img alt="Cernovale" src="docs/brand/cernovale-primary.svg" width="240">
+  </picture>
+</a>
 
-Experimental, AI-assisted CI validation toolkit from Ten. **Review candidate, not a production release.**
+# Cernovale Test Doctor
 
-Ten Test Doctor checks whether a collection of JUnit XML test results matches an independently maintained manifest of required test identities. It rejects missing, unexpected, repeated, failed, errored, or skipped cases. The optional runner executes pytest once, checks its actual process exit code, and audits a fresh report generated in a temporary directory.
+Experimental, AI-assisted CI validation toolkit maintained under [Cernovale](https://cernovale-studio-review.workspace-390700.chatgpt.site/). **Review candidate, not a production release.**
+
+Cernovale Test Doctor checks whether a collection of JUnit XML test results matches an independently maintained manifest of required test identities. It rejects missing, unexpected, repeated, failed, errored, or skipped cases. The optional runner executes pytest once, checks its actual process exit code, and audits a fresh report generated in a temporary directory.
 
 ## Requirements
 
@@ -15,7 +22,7 @@ python -B -m unittest discover -s tests -v
 
 ## Install the review package
 
-This alpha source (`0.1.0a5`) is available in [pull request #1](https://github.com/ips0ten/ten-test-doctor/pull/1). No GitHub Release or PyPI package has been published. Install from the reviewed source checkout:
+This alpha source (`0.1.0a5`) was integrated into the default branch via [pull request #1](https://github.com/husam-cernovale/ten-test-doctor/pull/1). No GitHub Release or PyPI package has been published. Install from the reviewed source checkout:
 
 ```sh
 python -m pip install .
@@ -81,11 +88,13 @@ The wrapper's exit status is separate from `pytest_exit_code` in the JSON result
 - [GitHub Actions run 49528408559](https://github.com/ips0ten/ten-test-doctor/actions/runs/49528408559) tested commit `bae6014`: all four Ubuntu and macOS jobs passed unit, wheel, and wire checks on Python 3.11 and 3.13. Both Windows jobs failed during the unit suite and skipped wheel and wire checks. This result applies to that commit only.
 - [GitHub Actions run 51574742404](https://github.com/ips0ten/ten-test-doctor/actions/runs/51574742404) tested PR merge commit `5c30445` (head `dae3fc5`, base `1e195a1`, identical tree to the head): four Ubuntu/Windows jobs passed 61 unit tests each, wheel build, installed-wheel smoke and wire checks on Python 3.11 and 3.13. Both macOS jobs were cancelled before test steps, including after retry; no current macOS core/wheel result.
 - A limited [pytest-xdist integration probe](verification/README.md) verified 44 synthetic local runs on Linux and a further 66 hosted fixture runs across Linux x86-64, Windows AMD64 and macOS arm64 at head `dae3fc5`, with pytest 9.0.2 and xdist 3.9.0. Remote workers, macOS Intel and other platform configurations, worker restarts, malicious processes, high-load timing, and long-run performance remain unverified. The separate JUnit identity study was not run on macOS.
-- The code is AI-assisted and currently awaits independent copyright/security review and any required Ten dot approval. Apache or other third-party source code was not intentionally copied into this candidate.
+- The code is AI-assisted and currently awaits independent copyright/security review and any required maintainer approval. Apache or other third-party source code was not intentionally copied into this candidate.
 
 ## License
 
-MIT; see `LICENSE`. Copyright (c) 2026 Ten. Rights review is pending before an approved release.
+MIT; see [`LICENSE`](LICENSE). Copyright (c) 2026 Ten (original attribution). Rights review is pending before an approved release.
+
+The Cernovale logos are brand assets; the software license does not imply permission to use Cernovale trademarks. Earlier evidence links and package/CLI names retain their original identifiers. For current project branding, see [Cernovale](TEN.md).
 
 ## Background / scope
 
