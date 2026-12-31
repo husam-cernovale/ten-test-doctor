@@ -11,6 +11,22 @@ Experimental, AI-assisted CI validation toolkit maintained under [Cernovale](htt
 
 Cernovale Test Doctor checks whether a collection of JUnit XML test results matches an independently maintained manifest of required test identities. It rejects missing, unexpected, repeated, failed, errored, or skipped cases. The optional runner executes pytest once, checks its actual process exit code, and audits a fresh report generated in a temporary directory.
 
+## Visual preview: complete versus partial test selection
+
+![Local Test Doctor reproduction: pytest exits 0 in both runs, but the wrapper accepts all four required identities and rejects a run reporting only one.](docs/test-doctor-preview.png)
+
+The image presents selected fields from real wrapper JSON produced by the repository's synthetic fixture on Linux (Python 3.12.16, pytest 9.0.2) on 31 December 2026, at source commit `76c2190`. Reproduce after installing the development requirements:
+
+```sh
+python run_gate.py fixtures/expected.json -- fixtures/test_sample.py
+# wrapper exit 0; pytest exit 0; 4 expected, 4 reported
+
+python run_gate.py fixtures/expected.json -- fixtures/test_sample.py -k test_alpha
+# wrapper exit 1; pytest exit 0; 4 expected, 1 reported, 3 missing
+```
+
+The second command deliberately selects one test; its nonzero wrapper exit is expected. This is a local synthetic demonstration, not report attestation, security certification, or a production release claim.
+
 ## Requirements
 
 Python 3.11+ (verified on Linux with Python 3.13.5). Runtime dependency: `defusedxml==0.7.1`. To use the runner, install pytest (`pytest==9.0.2` used in development).
